@@ -468,8 +468,21 @@ function CommunicationScreen() {
 }
 
 /* ---------------- 3. TASKS & COLLABORATION SCREEN ---------------- */
+type BoardTask = {
+  name: string;
+  owner: string;
+  due: string;
+  done?: boolean;
+};
+
+type BoardColumn = {
+  title: string;
+  count: number;
+  tasks: BoardTask[];
+};
+
 function TasksScreen() {
-  const columns = [
+  const columns: BoardColumn[] = [
     {
       title: "In Progress",
       count: 2,
